@@ -392,7 +392,8 @@ footer {
 .prev:focus-visible,
 .next:focus-visible,
 .dot:focus-visible,
-.downloadBtn:focus-visible {
+.downloadBtn:focus-visible,
+.notFoundLink:focus-visible {
     outline: 3px solid var(--highlightColor2);
     outline-offset: 3px;
 }
