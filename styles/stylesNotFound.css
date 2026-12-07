@@ -1,0 +1,86 @@
+/* Página 404 */
+body {
+    justify-content: center;
+    padding: 24px;
+}
+
+.notFound {
+    width: 75%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--defaultDivPadding);
+    background: var(--darkerBackgroundColor);
+    border: 1px solid var(--darkerBackgroundBorder);
+    border-radius: var(--uiBorderRadius);
+    box-shadow: var(--defaultShadow);
+    text-align: left;
+}
+
+.notFoundCode {
+    margin: 0 0 4px;
+    font-size: 2.5rem;
+    font-weight: bolder;
+    line-height: 1;
+    color: var(--highlightColor);
+    text-align: left;
+}
+
+.notFound h1 {
+    margin: 0 0 16px;
+    color: var(--highlightColor2);
+    font-size: 1.5rem;
+}
+
+.notFoundText {
+    margin: 0 0 24px;
+    text-align: justify;
+    text-indent: 0;
+}
+
+.notFoundLink {
+    display: block;
+    width: 100%;
+    padding: var(--defaultPadding);
+    background-color: var(--highlightColor);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--buttonBorderRadius);
+    box-shadow: var(--defaultShadow);
+}
+
+footer {
+    width: 75%;
+    max-width: 720px;
+    margin: 12px auto 0;
+}
+
+@media (max-width: 720px) {
+    .notFoundText {
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .notFound,
+    footer {
+        width: 90%;
+    }
+
+    .notFound {
+        padding: var(--defaultPadding);
+    }
+
+    .notFoundCode {
+        font-size: 2rem;
+    }
+
+    .notFound h1 {
+        font-size: 1.25rem;
+    }
+}

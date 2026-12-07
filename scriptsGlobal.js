@@ -1,35 +1,54 @@
 let slideIndex = 1;
 
-showSlides(slideIndex);
+const navbar = document.getElementById("mySidenav");
+const menuIcon = document.querySelector(".menuIcon");
+const navbarButtons = document.querySelectorAll(".navBtn");
 
-var isActive = false;
-
-const navBtns = document.querySelectorAll(".navBtn");
+let isMenuEnabled = false;
 
 // Menuzinho Mobile
+function setNav(open) {
+    if (!navbar) return;
+
+    navbar.classList.toggle("is-open", open);
+
+    if (menuIcon) {
+        menuIcon.setAttribute("aria-expanded", String(open));
+    }
+
+    isMenuEnabled = open;
+}
+
 function alternateNav() {
-    if (!isActive) {
-        document.getElementById("mySidenav").style.padding = "24px";
-        document.getElementById("mySidenav").style.height = "50%";
-        document.getElementById("mySidenav").style.top = "4px";
-
-        // Fecha o menu quando pressionar algo na NavBar
-        navBtns.forEach(btn => {
-            btn.addEventListener("click", alternateNav);
-        });
-    }
-    else {
-        document.getElementById("mySidenav").style.padding = "0px";
-        document.getElementById("mySidenav").style.height = "0px";
-        document.getElementById("mySidenav").style.top = "-32px";
-    }
-
-    isActive = !isActive;
+    setNav(!isMenuEnabled);
 }
 
 function closeNav() {
+    setNav(false);
 }
 
+navbarButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        if (isMenuEnabled) {
+            closeNav();
+        }
+    });
+});
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && isMenuEnabled) {
+        closeNav();
+    }
+});
+
+// Se a tela crescer para o layout desktop, garante que o menu feche
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && isMenuEnabled) {
+        closeNav();
+    }
+});
+
+// Navegação do carrossel
 function plusSlides(x) {
     showSlides(slideIndex += x);
 }
@@ -39,10 +58,11 @@ function currentSlide(x) {
 }
 
 function showSlides(x) {
-    let slides = document.getElementsByClassName("slides");
-    let dots = document.getElementsByClassName("dot");
+    const slides = document.getElementsByClassName("slides");
+    const dots = document.getElementsByClassName("dot");
 
-    // Veirfica se a índice é maior ou menor que o número de slides e "dá a volta"
+    if (!slides.length) return;
+
     if (x > slides.length) {
         slideIndex = 1;
     }
@@ -55,22 +75,36 @@ function showSlides(x) {
         slides[i].style.display = "none";
     }
 
-    // Adiciona a classe "ativo" para o 'dot' correspondente ao slide.
+    // Remove a classe "active" dos dots
     for (let i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active", "");
+        dots[i].classList.remove("active");
+        dots[i].setAttribute("aria-current", "false");
     }
 
+    // Exibe o slide atual
     slides[slideIndex - 1].style.display = "block";
-    dots[slideIndex - 1].className += " active";
+
+    // Marca o dot correspondente (se ele existir)
+    const activeDot = dots[slideIndex - 1];
+
+    if (activeDot) {
+        activeDot.classList.add("active");
+        activeDot.setAttribute("aria-current", "true");
+    }
 }
 
-// Nada demais, apenas um alerta
-function comingSoon() {
-    alert("Não finalizado. Disponível em breve...");
-}
+// Permite usar os controles do carrossel pelo teclado
+document.querySelectorAll(".prev, .next, .dot").forEach(control => {
+    control.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            control.click();
+        }
+    });
+});
 
 // Scroll Into View
-document.querySelectorAll('#mySidenav [data-target], #mainButtons [data-target]').forEach(option => {
+document.querySelectorAll('#mySidenav [data-target]').forEach(option => {
     option.addEventListener('click', e => {
         e.preventDefault();
 
@@ -82,3 +116,5 @@ document.querySelectorAll('#mySidenav [data-target], #mainButtons [data-target]'
         }
     });
 });
+
+showSlides(slideIndex);

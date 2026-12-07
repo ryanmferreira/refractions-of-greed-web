@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -18,39 +18,38 @@
     <!-- OpenGraph para... sei lá o nome -->
     <meta property="og:title" content="Refractions of Greed - Ambição e redenção">
     <meta property="og:description" content="Dominar o mundo é fácil. Difícil é dominar a si mesmo.">
-    <meta property="og:image" content="https://refractionsofgreed.vercel.app/favicon.png">
-    <meta property="og:url" content="https://refractionsofgreed.vercel.app/">
+    <meta property="og:image" content="https://refractionsofgreed.web.app/favicon.png">
+    <meta property="og:url" content="https://refractionsofgreed.web.app/">
     <meta property="og:type" content="website">
 
     <title>Início - Refractions of Greed</title>
     <link rel="icon" type="image/png" href="favicon.png">
 
-    <link rel="stylesheet" href="styles/StylesLandingPage.css">
     <link rel="stylesheet" href="stylesGlobal.css">
+    <link rel="stylesheet" href="styles/stylesHome.css">
 </head>
 
 <body>
     <!-- NavBar -->
-    <nav id="mySidenav" class="nav AeroTheme">
-        <a class="nav navBtn" data-target="title">Início</a>
-        <a class="nav navBtn" data-target="about">Sobre</a>
-        <a class="nav navBtn" data-target="gallery">Galeria</a>
-        <a class="nav navBtn" data-target="mechanics">Mecânicas</a>
-        <a class="nav navBtn navDownload" data-target="download">Baixar Agora</a>
+    <nav id="mySidenav" class="nav AeroTheme" aria-label="Navegação principal">
+        <a class="nav navBtn" href="#title" data-target="title">Início</a>
+        <a class="nav navBtn" href="#about" data-target="about">Sobre</a>
+        <a class="nav navBtn" href="#gallery" data-target="gallery">Galeria</a>
+        <a class="nav navBtn" href="#mechanics" data-target="mechanics">Mecânicas</a>
+        <a class="nav navBtn navDownload" href="#download" data-target="download">Baixar Agora</a>
     </nav>
 
     <!-- Botão de Menu, na visualização em Mobile -->
-    <button class="menuIcon" onclick="alternateNav()">&#9776 Menu</button>
+    <button class="menuIcon" type="button" onclick="alternateNav()" aria-controls="mySidenav"
+        aria-expanded="false">&#9776 Menu</button>
 
     <div class="main">
+        <!-- Título Principal (h1 apenas para leitores de tela e SEO) -->
+        <h1 class="visually-hidden">Refractions of Greed</h1>
+
         <!-- Título Principal -->
         <div id="title" class="title">
             <img class="titleLogo" src="assets/titleLogo_v5.png" alt="Refractions of Greed Logo">
-
-            <!-- <div id="mainButtons" class="mainButtons SlideDown">
-                <a><button type="button" class="alternative" onclick="comingSoon()">Wiki</button></a>
-                <a data-target="download"><button class="AeroTheme" type="button">Baixar Agora!</button></a>
-            </div> -->
 
             <!-- Imagem do Personagem na Capa -->
             <img class="johnMain SlideUp" src="assets/home/johnMain.png" alt="John Lancaster">
@@ -58,7 +57,7 @@
 
         <!-- Descrição -->
         <div id="about" class="aboutGame ">
-            <h6 id="about">Sobre o jogo</h6>
+            <h6>Sobre o jogo</h6>
             <h2>Até onde a ambição pode te levar?</h2>
             <div class="textToImage">
                 <p>
@@ -68,8 +67,6 @@
                     o maior desafio será enfrentar a si mesmo e decidir se ainda existe espaço para a redenção.
                     Enfrentar o mal lá fora é fácil; difícil é encarar o que está dentro de você.
                 </p>
-
-                <div></div>
 
                 <img class="sideImage" src="assets/home/sword.png" alt="Game Image">
             </div>
@@ -124,7 +121,7 @@
 
             <div class="slides">
                 <h3>Sellene, A Interlúnio</h3>
-                <img class="slideImage" src="assets/gallery/npcs/Goth.png" alt="Ai">
+                <img class="slideImage" src="assets/gallery/npcs/Goth.png" alt="Sellene, a Interlúnio">
 
                 <div class="text">
                     Uma mulher envolta em sombras e segredos. Conectada ao artefato de forma inquietante, ela enxerga
@@ -163,7 +160,7 @@
             </div>
 
             <div class="slides">
-                <h3>Símbolo da Gula – O Devorador Abissal</h3>
+                <h3>Símbolo da Gula - O Devorador Abissal</h3>
 
                 <img class="slideImage" src="assets/gallery/guardians/Gluttonous.png" alt="Símbolo da Gula">
 
@@ -174,7 +171,7 @@
             </div>
 
             <div class="slides">
-                <h3>Símbolo da Impureza – Imperatriz Carmesim</h3>
+                <h3>Símbolo da Impureza - Imperatriz Carmesim</h3>
 
                 <img class="slideImage" src="assets/gallery/guardians/Lust.png" alt="Símbolo da Impureza (Esboço)">
 
@@ -185,30 +182,41 @@
             </div>
 
             <div class="slides">
-                <h3>Símbolo da Preguiça – Flagelo Gélido</h6>
+                <h3>Símbolo da Preguiça - Flagelo Gélido</h3>
 
-                    <img class="slideImage" src="assets/gallery/guardians/Sloth.png" alt="Símbolo da Preguiça (Esboço)">
+                <img class="slideImage" src="assets/gallery/guardians/Sloth.png" alt="Símbolo da Preguiça (Esboço)">
 
-                    <div class="text">
-                        <span>(Esboço)</span> Habita um vulcão congelado e vive entre o sono e a vigília. Não
-                        luta por vontade, mas por necessidade, símbolo da estagnação eterna e da força que
-                        recusa ser usada.
-                    </div>
+                <div class="text">
+                    <span>(Esboço)</span> Habita um vulcão congelado e vive entre o sono e a vigília. Não
+                    luta por vontade, mas por necessidade, símbolo da estagnação eterna e da força que
+                    recusa ser usada.
+                </div>
             </div>
 
             <!-- Botões Para Passar/Voltar -->
-            <a class="prev AeroTheme" onclick="plusSlides(-1)">&#10094;</a>
-            <a class="next AeroTheme" onclick="plusSlides(1)">&#10095;</a>
+            <a class="prev AeroTheme" role="button" tabindex="0" aria-label="Slide anterior"
+                onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next AeroTheme" role="button" tabindex="0" aria-label="Próximo slide"
+                onclick="plusSlides(1)">&#10095;</a>
 
             <!-- Slide Atual -->
             <div class="dotsContainer AeroTheme">
-                <span class="dot" onclick="currentSlide(1)"></span>
-                <span class="dot" onclick="currentSlide(2)"></span>
-                <span class="dot" onclick="currentSlide(3)"></span>
-                <span class="dot" onclick="currentSlide(4)"></span>
-                <span class="dot" onclick="currentSlide(5)"></span>
-                <span class="dot" onclick="currentSlide(6)"></span>
-                <span class="dot" onclick="currentSlide(7)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 1"
+                    onclick="currentSlide(1)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 2"
+                    onclick="currentSlide(2)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 3"
+                    onclick="currentSlide(3)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 4"
+                    onclick="currentSlide(4)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 5"
+                    onclick="currentSlide(5)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 6"
+                    onclick="currentSlide(6)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 7"
+                    onclick="currentSlide(7)"></span>
+                <span class="dot" role="button" tabindex="0" aria-label="Ir para o slide 8"
+                    onclick="currentSlide(8)"></span>
             </div>
         </div>
 
@@ -219,7 +227,7 @@
 
             <div class="videoShowcase">
                 <div class="mainVideo">
-                    <video loop autoplay controls muted>
+                    <video loop autoplay controls muted playsinline>
                         <source src="assets/videos/mechanics_2.mp4" type="video/mp4">
                     </video>
                     <p>Controles simples, com foco no essencial: desviar, atacar e explorar.</p>
@@ -227,13 +235,13 @@
 
                 <div class="sideVideos">
                     <div class="videoCard">
-                        <video loop autoplay controls muted>
+                        <video loop autoplay controls muted playsinline>
                             <source src="assets/videos/explore.mp4" type="video/mp4">
                         </video>
                         <p>Explore cada canto e encontre o que o mundo esconde.</p>
                     </div>
                     <div class="videoCard">
-                        <video loop autoplay controls muted>
+                        <video loop autoplay controls muted playsinline>
                             <source src="assets/videos/vendor.mp4" type="video/mp4">
                         </video>
                         <p>Negocie, equipe-se e siga em frente.</p>
@@ -249,9 +257,8 @@
 
                 <h3>Requisitos mínimos de sistema</h3>
                 <ul>
-                    <li><span>CPU:</span> (Opcional)</li>
                     <li><span>Memória:</span> 4GB de RAM ou Superior</li>
-                    <li><span>Disco:</span> 256MB de espaço livre</li>
+                    <li><span>Disco:</span> 128MB de espaço livre</li>
                     <li><span>Dependências:</span> .NET Runtime 8.0 ou superior</li>
                     <li><span>GPU:</span> Placa de vídeo compatível com Vulkan</li>
                 </ul>
@@ -265,15 +272,13 @@
                     do jogo.
                 </p>
 
-                <a class="adBtn" href="https://raining-gears.itch.io/refractions-of-greed">
-                    <button type="button" class="downloadBtn">Baixar na itch.io</button>
-                </a>
+                <a class="downloadBtn" href="https://raininggears.itch.io/refractionsofgreed">Baixar na itch.io</a>
             </div>
         </div>
     </div>
 
     <!-- Rodapé -->
-    <footer class="AeroTheme">&copy; 2025 Refractions of Greed | Raining Gears
+    <footer class="AeroTheme">&copy; 2025~2026 Refractions of Greed | Raining Gears
     </footer>
 
     <!-- Vinculação de Scripts  -->
